@@ -1,24 +1,14 @@
 import time
-from machine import Pin
-
-# Adjust pin numbers if your Nano ESP32 uses direct ESP32-S3 GPIO numbering
-in1 = Pin(Pin.board.D2, Pin.OUT)
-in2 = Pin(Pin.board.D3, Pin.OUT)
-in3 = Pin(Pin.board.D4, Pin.OUT)
-in4 = Pin(Pin.board.D5, Pin.OUT)
-
-
-import time
 from machine import PWM, Pin
 
 # Direction pins (D2=GPIO5, D3=GPIO6, D4=GPIO7, D5=GPIO8)
-IN1 = Pin(Pin.board.D2, Pin.OUT)
-IN2 = Pin(Pin.board.D3, Pin.OUT)
-IN3 = Pin(Pin.board.D4, Pin.OUT)
-IN4 = Pin(Pin.board.D5, Pin.OUT)
+IN1 = Pin(Pin.board.D3, Pin.OUT)
+IN2 = Pin(Pin.board.D4, Pin.OUT)
+IN3 = Pin(Pin.board.D5, Pin.OUT)
+IN4 = Pin(Pin.board.D6, Pin.OUT)
 
 # Speed control pins (D6=GPIO9 -> ENA, D7=GPIO10 -> ENB)
-ena = PWM(Pin.board.D6, freq=1000)
+ena = PWM(Pin.board.D2, freq=1000)
 enb = PWM(Pin.board.D7, freq=1000)
 
 # Speed presets (duty_u16 ranges from 0 to 65535)
