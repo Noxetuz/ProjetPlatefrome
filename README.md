@@ -80,7 +80,7 @@ flowchart LR
 - Conteneur de batteries pour 6 AA batteries 1pcs
 - Conteneur de batteries pour 3 AA batteries 1pcs
 - Fastener 8pcs
-- HC-SR04 2022 Ultrasound Sensor
+- HC-SR04 2022 Ultrasound Sensor x 2
 - Keyestudio TEMT6000 Ambient Light Sensor Module
 - L298N dual H-bridge motor driver module
 - Arduino nano ESP32 
@@ -89,14 +89,15 @@ flowchart LR
 - Keyestudio Digital Push Button Switch Module (Boutton pousoir)
 - Keyestudio VR sensor (Potentiometre)
 
-### Broches utilisées (Prelimaires)
-- Broche A1-A2 (senseur ultrasons)
-- Broche A3-A4 (senseur de luminosité)
-- Broche A5 (potentiometre)
-- Broche D2 (bouton)
-- Broche D2-D5 (moteur)
-- Broche D6 (led rgb)
-- Broche D7-D8 (led blanches)
+### Broches utilisées
+- Broche A0 (potentiometre)
+- Broche A1 (Senseur de luminosité)
+- Broche A3-A6 (Senseur ultrasons)
+- Broche A7 (LED blanche)
+- Broche D2-D7 (Moteur)
+- Broche D8-D10 (RGB LED)
+- Broche D11 (Bouton)
+- Broche D12 (LED blanches)
 
 ### Répartition des tâches
 - Pour la construction de la machine : L'ensemble de l'équipe
