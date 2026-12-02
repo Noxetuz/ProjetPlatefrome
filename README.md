@@ -65,7 +65,7 @@ flowchart LR
     US2 -->|"Echo → A6"| ESP
  
     LUM -->|"SIG → A3"| ESP
-    POT -->|"S → A5"| ESP
+    POT -->|"S → A0"| ESP
     BTN -->|"S → D12"| ESP
     ESP -->|"D8 / D9 / D10 → R / G / B"| RGB
     ESP -->|"A7"| LED1
