@@ -1,8 +1,8 @@
 from machine import Pin
 import time
 
-led_right = Pin(Pin.board.D12, Pin.OUT)
-led_left = Pin(Pin.board.A7, Pin.OUT)
+led_right = Pin(Pin.board.A7, Pin.OUT)
+led_left = Pin(Pin.board.D12, Pin.OUT)
 
 def all_off():
   led_right.value(0)
