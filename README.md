@@ -67,9 +67,9 @@ flowchart LR
     LUM -->|"SIG → A3"| ESP
     POT -->|"S → A5"| ESP
     BTN -->|"S → D12"| ESP
-    ESP -->|"D6 / D9 / D10 → R / G / B"| RGB
-    ESP -->|"D7"| LED1
-    ESP -->|"D8"| LED2
+    ESP -->|"D8 / D9 / D10 → R / G / B"| RGB
+    ESP -->|"A7"| LED1
+    ESP -->|"D12"| LED2
 ```
 
 
