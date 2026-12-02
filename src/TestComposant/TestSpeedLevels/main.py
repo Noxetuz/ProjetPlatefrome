@@ -2,14 +2,14 @@ import time
 from machine import PWM, Pin
 
 # Direction pins (D2=GPIO5, D3=GPIO6, D4=GPIO7, D5=GPIO8)
-IN1 = Pin(Pin.board.D3, Pin.OUT)
-IN2 = Pin(Pin.board.D4, Pin.OUT)
-IN3 = Pin(Pin.board.D5, Pin.OUT)
-IN4 = Pin(Pin.board.D6, Pin.OUT)
+IN1 = Pin(Pin.board.D3, Pin.OUT) # Orange cable
+IN2 = Pin(Pin.board.D4, Pin.OUT) # Yellow cable
+IN3 = Pin(Pin.board.D5, Pin.OUT) # White cable
+IN4 = Pin(Pin.board.D6, Pin.OUT) # Green cable
 
 # Speed control pins (D6=GPIO9 -> ENA, D7=GPIO10 -> ENB)
-ena = PWM(Pin.board.D2, freq=1000)
-enb = PWM(Pin.board.D7, freq=1000)
+ena = PWM(Pin.board.D2, freq=1000) # Gray cable
+enb = PWM(Pin.board.D7, freq=1000) # Purple cable
 
 # Speed presets (duty_u16 ranges from 0 to 65535)
 MAX_PERCENT = 95
