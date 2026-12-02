@@ -92,7 +92,8 @@ flowchart LR
 ### Broches utilisées
 - Broche A0 (potentiometre)
 - Broche A1 (Senseur de luminosité)
-- Broche A3-A6 (Senseur ultrasons)
+- Broche A3-A4 (Senseur ultrasons 1)
+- Broche A5-A6 (Senseur ultrasons 2)
 - Broche A7 (LED blanche)
 - Broche D2-D7 (Moteur)
 - Broche D8-D10 (RGB LED)
