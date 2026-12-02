@@ -7,14 +7,16 @@ import time
 DISTANCE_OBSTACLE_CM = 20   # en dessous de cette distance -> obstacle
 VITESSE_AVANCE = 60         # % de puissance en ligne droite
 VITESSE_VIRAGE = 70         # % de puissance pendant le virage
+RECULER = True              # False = le robot ne recule pas avant de tourner
 TEMPS_RECUL_MS = 300        # petit recul avant de tourner
 TEMPS_VIRAGE_90_MS = 600    # durée pour faire 90° -> À CALIBRER
-MAX_PERCENT = 95            # plafond de sécurité (comme TestSpeedLevels)
+MEMOIRE_MS = 20000          # combien de temps un cap reste "bloqué" (20 s)
+MAX_PERCENT = 95            # plafond de sécurité
 
 SPEED_OF_SOUND_CM_PER_US = 0.0343
 
 # ---------------------------------------------------------------------------
-# Moteurs (L298N) - mêmes broches que TestSpeedLevels
+# Moteurs (L298N)
 # ---------------------------------------------------------------------------
 IN1 = Pin(Pin.board.D3, Pin.OUT)  # Gauche  - Orange cable
 IN2 = Pin(Pin.board.D4, Pin.OUT)  # Gauche  - Yellow cable
@@ -24,7 +26,7 @@ ena = PWM(Pin.board.D2, freq=1000)  # Vitesse gauche - Gray cable
 enb = PWM(Pin.board.D7, freq=1000)  # Vitesse droite - Purple cable
 
 # ---------------------------------------------------------------------------
-# Capteurs ultrasons - mêmes broches que TestSenseurUltraSon
+# Capteurs ultrasons
 # ---------------------------------------------------------------------------
 trig_left = Pin(Pin.board.A3, Pin.OUT)
 echo_left = Pin(Pin.board.A4, Pin.IN)
@@ -32,6 +34,26 @@ trig_right = Pin(Pin.board.A5, Pin.OUT)
 echo_right = Pin(Pin.board.A6, Pin.IN)
 trig_left.value(0)
 trig_right.value(0)
+
+# ---------------------------------------------------------------------------
+# Mémoire de direction
+# ---------------------------------------------------------------------------
+cap = 0                # direction actuelle : 0 = départ, 90 = droite, 180, 270
+caps_bloques = {}      # { cap : moment où l'obstacle a été vu (ms) }
+
+
+def marquer_bloque(c):
+    caps_bloques[c] = time.ticks_ms()
+
+
+def est_bloque(c):
+    """Vrai si le cap c a eu un obstacle il y a moins de MEMOIRE_MS."""
+    if c not in caps_bloques:
+        return False
+    if time.ticks_diff(time.ticks_ms(), caps_bloques[c]) > MEMOIRE_MS:
+        del caps_bloques[c]   # souvenir trop vieux -> on l'oublie
+        return False
+    return True
 
 
 # ---------------------------------------------------------------------------
@@ -73,16 +95,20 @@ def stop():
 
 
 def tourner_90(direction):
-    """Tourne sur place de ~90°. direction : 'gauche' ou 'droite'."""
+    """Tourne sur place de ~90° et met à jour le cap."""
+    global cap
     set_vitesse(VITESSE_VIRAGE)
     if direction == "gauche":
         gauche(-1)
         droite(1)
+        cap = (cap - 90) % 360
     else:
         gauche(1)
         droite(-1)
+        cap = (cap + 90) % 360
     time.sleep_ms(TEMPS_VIRAGE_90_MS)
     stop()
+    time.sleep_ms(100)
 
 
 # ---------------------------------------------------------------------------
@@ -104,40 +130,61 @@ def mesurer_cm(trig, echo, timeout_us=30000):
 def lire_distances():
     """Retourne (gauche, droite) en cm. 'Rien détecté' = 999 cm (voie libre)."""
     g = mesurer_cm(trig_left, echo_left)
-    time.sleep_ms(20)  # évite l'interférence entre les 2 capteurs
+    time.sleep_ms(20)
     d = mesurer_cm(trig_right, echo_right)
     return (g if g is not None else 999), (d if d is not None else 999)
+
+
+# ---------------------------------------------------------------------------
+# Choix de la direction
+# ---------------------------------------------------------------------------
+def choisir_virage(dist_g, dist_d):
+    """Retourne 'gauche', 'droite' ou 'demi-tour' selon la mémoire et les capteurs."""
+    gauche_libre = not est_bloque((cap - 90) % 360)
+    droite_libre = not est_bloque((cap + 90) % 360)
+
+    if gauche_libre and droite_libre:
+        # Aucun souvenir : on tourne du côté où il y a le plus d'espace
+        return "gauche" if dist_g > dist_d else "droite"
+    if gauche_libre:
+        return "gauche"
+    if droite_libre:
+        return "droite"
+    return "demi-tour"   # les deux côtés sont bloqués
 
 
 # ---------------------------------------------------------------------------
 # Boucle principale
 # ---------------------------------------------------------------------------
 def run():
-    print("Évitement d'obstacle démarré (Ctrl+C pour arrêter)")
+    print("Évitement d'obstacle avec mémoire démarré (Ctrl+C pour arrêter)")
     avancer()
 
     while True:
         dist_g, dist_d = lire_distances()
 
         if dist_g < DISTANCE_OBSTACLE_CM or dist_d < DISTANCE_OBSTACLE_CM:
-            print(f"Obstacle ! Gauche : {dist_g:.0f} cm | Droite : {dist_d:.0f} cm")
+            print(f"Obstacle au cap {cap}° ! Gauche : {dist_g:.0f} cm | Droite : {dist_d:.0f} cm")
+            marquer_bloque(cap)
             stop()
             time.sleep_ms(100)
 
-            reculer()
-            time.sleep_ms(TEMPS_RECUL_MS)
-            stop()
-            time.sleep_ms(100)
+            if RECULER:
+                reculer()
+                time.sleep_ms(TEMPS_RECUL_MS)
+                stop()
+                time.sleep_ms(100)
 
-            # On tourne du côté où il y a le plus d'espace
-            if dist_g > dist_d:
-                print("-> Virage 90° à gauche")
-                tourner_90("gauche")
-            else:
-                print("-> Virage 90° à droite")
+            choix = choisir_virage(dist_g, dist_d)
+            if choix == "demi-tour":
+                print("-> Gauche et droite déjà bloquées : demi-tour")
                 tourner_90("droite")
+                tourner_90("droite")
+            else:
+                print(f"-> Virage 90° à {choix}")
+                tourner_90(choix)
 
-            time.sleep_ms(100)
+            print(f"   Nouveau cap : {cap}° | Caps bloqués en mémoire : {list(caps_bloques)}")
             avancer()
 
         time.sleep_ms(30)
