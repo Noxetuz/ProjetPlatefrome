@@ -2,10 +2,10 @@ import time
 from machine import Pin
 
 # Adjust pin numbers if your Nano ESP32 uses direct ESP32-S3 GPIO numbering
-in1 = Pin(Pin.board.D2, Pin.OUT)
-in2 = Pin(Pin.board.D3, Pin.OUT)
-in3 = Pin(Pin.board.D4, Pin.OUT)
-in4 = Pin(Pin.board.D5, Pin.OUT)
+in1 = Pin(Pin.board.D3, Pin.OUT)
+in2 = Pin(Pin.board.D4, Pin.OUT)
+in3 = Pin(Pin.board.D5, Pin.OUT)
+in4 = Pin(Pin.board.D6, Pin.OUT)
 
 
 def stop():
