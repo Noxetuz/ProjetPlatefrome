@@ -41,7 +41,8 @@ flowchart LR
     L298["L298N<br/>pont en H"]
     MG["Moteurs gauche ×2"]
     MD["Moteurs droite ×2"]
-    US["HC-SR04<br/>ultrasons"]
+    US1["HC-SR04 #1<br/>ultrasons gauche"]
+    US2["HC-SR04 #2<br/>ultrasons droite"]
     LUM["TEMT6000<br/>luminosité"]
     POT["Potentiomètre"]
     BTN["Bouton poussoir"]
@@ -50,16 +51,18 @@ flowchart LR
     LED2["DEL blanche 2"]
  
     BAT9 -->|"+9 V → 12V"| L298
-    BAT9 -->|"+9 V → VIN"| ESP
-    BAT45 -->|"+4,5 V → VCC"| US
+    BAT45 -->|"+4,5 V → VCC"| US1
+    BAT45 -->|"+4,5 V → VCC"| US2
  
     ESP -->|"D2 → IN1, D3 → IN2"| L298
     ESP -->|"D4 → IN3, D5 → IN4"| L298
     L298 -->|"OUT1 / OUT2"| MG
     L298 -->|"OUT3 / OUT4"| MD
  
-    ESP -->|"A1 → Trig"| US
-    US -->|"Echo → A2"| ESP
+    ESP -->|"A3 → Trig"| US1
+    US1 -->|"Echo → A4"| ESP
+    ESP -->|"A5 → Trig"| US2
+    US2 -->|"Echo → A6"| ESP
  
     LUM -->|"SIG → A3"| ESP
     POT -->|"S → A5"| ESP
@@ -68,7 +71,6 @@ flowchart LR
     ESP -->|"D7"| LED1
     ESP -->|"D8"| LED2
 ```
- 
 
 
 
