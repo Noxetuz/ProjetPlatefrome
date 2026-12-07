@@ -93,21 +93,34 @@ def set_leds_blanches(percent):
     led_blanche_2.duty_u16(duty)
 
 
+def calcul_pct_leds(pct_lumiere):
+    """Retourne le % des DEL blanches selon les paliers de lumière ambiante."""
+    if pct_lumiere > 80:
+        return 20
+    elif pct_lumiere > 60:
+        return 40
+    elif pct_lumiere > 40:
+        return 60
+    else:
+        return 100
+
+
 def maj_leds_blanches():
-    """Met les DEL blanches au même % que la lumière mesurée (max 10 fois/s)."""
+    """Met à jour les DEL blanches par paliers selon la lumière (max 10 fois/s)."""
     global derniere_maj_lumiere, dernier_pct_affiche
     maintenant = time.ticks_ms()
     if time.ticks_diff(maintenant, derniere_maj_lumiere) < INTERVALLE_LUMIERE_MS:
         return
     derniere_maj_lumiere = maintenant
 
-    pct = lire_lumiere_percent()
-    set_leds_blanches(pct)
+    pct_lumiere = lire_lumiere_percent()
+    pct_leds = calcul_pct_leds(pct_lumiere)
+    set_leds_blanches(pct_leds)
 
-    # Affiche seulement si la valeur a changé d'au moins 5 %
-    if abs(pct - dernier_pct_affiche) >= 5:
-        dernier_pct_affiche = pct
-        print(f"Lumière : {pct:.0f} % -> DEL blanches à {pct:.0f} %")
+    # Affiche seulement si la valeur des DEL a changé d'au moins 5 %
+    if abs(pct_leds - dernier_pct_affiche) >= 5:
+        dernier_pct_affiche = pct_leds
+        print(f"Lumière : {pct_lumiere:.0f} % -> DEL blanches à {pct_leds:.0f} %")
 
 
 # ---------------------------------------------------------------------------
