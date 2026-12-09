@@ -10,17 +10,16 @@ Le projet de fin de session consiste à concevoir une balayeuse (sans la fonctio
 ### Fonctionnalité:
 L'objectif du projet est d'être capable de déplacer la mini balayeuse sans quelle impacte contre un obstacle. 
 
-Les fonctionnalités principales:
-- Déplacement autonome 
-- Détection d'obstacle
-- Changement de direction
-- Navigation intelligente
-- Trois états de la balayeuse manipulé par un potentiomètre et un bouton :
-        - Vitesse 1 : vitesse des moteurs à 50% et indique par une lumière rouge de la LED RGB
-        - Vitesse 2 : vitesse des moteurs à 70% et indique par une lumière bleu de la LED RGB
-        - Vitesse 3 : vitesse des moteurs à 90% et indique par une lumière vert de la LED RGB
-- Régulation des lumières LED en accord avec la luminosité ressenti par le senseur de lumière
-
+#### Les fonctionnalités principales:
+* Déplacement autonome
+* Détection d'obstacle
+* Changement de direction
+* Navigation intelligente
+* Trois états de la balayeuse manipulés par un potentiomètre et un bouton :
+  * Vitesse 1 : vitesse des moteurs à 50 % et indication par une lumière rouge de la LED RGB
+  * Vitesse 2 : vitesse des moteurs à 70 % et indication par une lumière bleue de la LED RGB
+  * Vitesse 3 : vitesse des moteurs à 90 % et indication par une lumière verte de la LED RGB
+* Régulation des lumières LED selon la luminosité perçue par le capteur de lumière
 
 ### Diagramme fonctionnel
 
