@@ -94,19 +94,14 @@ def set_leds_blanches(percent):
 
 
 def calcul_pct_leds(pct_lumiere):
-    """Retourne le % des DEL blanches selon les paliers de lumière ambiante."""
-    if pct_lumiere > 80:
-        return 20
-    elif pct_lumiere > 60:
-        return 40
-    elif pct_lumiere > 40:
-        return 60
-    else:
+    """Retourne 100 % si lumière <= 14 %, sinon 20 % (lumière > 14 %)."""
+    if pct_lumiere <= 14:
         return 100
+    return 20
 
 
 def maj_leds_blanches():
-    """Met à jour les DEL blanches par paliers selon la lumière (max 10 fois/s)."""
+    """Met à jour les DEL blanches selon la lumière (max 10 fois/s)."""
     global derniere_maj_lumiere, dernier_pct_affiche
     maintenant = time.ticks_ms()
     if time.ticks_diff(maintenant, derniere_maj_lumiere) < INTERVALLE_LUMIERE_MS:
