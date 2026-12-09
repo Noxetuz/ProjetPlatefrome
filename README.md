@@ -8,13 +8,18 @@ Projet d'études pour le cours de plateformes embarquées
 Le projet de fin de session consiste à concevoir une balayeuse (sans la fonction aspiration) miniature capable de se déplacer dans une pièce de façon autonome.
 
 ### Fonctionnalité:
-L'objectif du projet est d'être capable de déplacer la mini balayeuse sans la toucher. 
+L'objectif du projet est d'être capable de déplacer la mini balayeuse sans quelle impacte contre un obstacle. 
 
 Les fonctionnalités principales:
 - Déplacement autonome 
 - Détection d'obstacle
 - Changement de direction
 - Navigation intelligente
+- Trois états de la balayeuse manipulé par un potentiomètre et un bouton :
+        - Vitesse 1 : vitesse des moteurs à 50% et indique par une lumière rouge de la LED RGB
+        - Vitesse 2 : vitesse des moteurs à 70% et indique par une lumière bleu de la LED RGB
+        - Vitesse 3 : vitesse des moteurs à 90% et indique par une lumière vert de la LED RGB
+- Régulation des lumières LED en accord avec la luminosité ressenti par le senseur de lumière
 
 
 ### Diagramme fonctionnel
@@ -54,8 +59,8 @@ flowchart LR
     BAT45 -->|"+4,5 V → VCC"| US1
     BAT45 -->|"+4,5 V → VCC"| US2
  
-    ESP -->|"D2 → IN1, D3 → IN2"| L298
-    ESP -->|"D4 → IN3, D5 → IN4"| L298
+    ESP -->|"D3 → IN1, D4 → IN2"| L298
+    ESP -->|"D5 → IN3, D6 → IN4"| L298
     L298 -->|"OUT1 / OUT2"| MG
     L298 -->|"OUT3 / OUT4"| MD
  
@@ -67,7 +72,7 @@ flowchart LR
     LUM -->|"SIG → A1"| ESP
     POT -->|"S → A0"| ESP
     BTN -->|"S → D12"| ESP
-    ESP -->|"D8 / D9 / D10 → R / G / B"| RGB
+    ESP -->|"D8 / D9 / D10 → R / B / G"| RGB
     ESP -->|"A7"| LED1
     ESP -->|"D12"| LED2
 ```
@@ -92,15 +97,15 @@ flowchart LR
 - Keyestudio VR sensor (Potentiometre)
 
 ### Broches utilisées
-- Broche A0 (potentiometre)
-- Broche A1 (Senseur de luminosité)
-- Broche A3-A4 (Senseur ultrasons 1)
-- Broche A5-A6 (Senseur ultrasons 2)
-- Broche A7 (LED blanche)
-- Broche D2-D7 (Moteur)
-- Broche D8-D10 (RGB LED)
-- Broche D11 (Bouton)
-- Broche D12 (LED blanches)
+- Broche A0 = Potentiomètre
+- Broche A1 = Senseur de luminosité)
+- Broche A3 (trig) - A4 (echo) = Senseur ultrasons gauche
+- Broche A5 (trig) - A6 (echo) = Senseur ultrasons droit
+- Broche A7 = LED blanche
+- Broche D2 (ENA) - D3 (IN1) - D4 (IN2) - D5 (IN3) - D6 (IN4) - D7 (ENB) = Moteur
+- Broche D8 (R) - D8 (B) - D10 (G) = RGB LED
+- Broche D11 = Bouton
+- Broche D12 = LED blanches
 
 ### Répartition des tâches
 - Pour la construction de la machine : L'ensemble de l'équipe
